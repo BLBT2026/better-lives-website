@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import BookingCalendar from '../forms/BookingCalendar';
+import '../forms/BookingCalendar.css';
 
 interface Props {
   name: string;
@@ -9,12 +11,14 @@ interface Props {
   photo: ImageMetadata;
   pronouns?: string;
   bio?: string;
+  bookingUrl?: string;
 }
 
-const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
+const { name, title, license, licensedIn, photo, pronouns, bio, bookingUrl } = Astro.props;
+const firstName = name.replace(/^Dr\.\s+/, '').split(' ')[0];
 ---
 
-<article class="team-card" data-has-bio={bio ? 'true' : undefined}>
+<article class="team-card">
   <div class="team-card__image">
     <Image src={photo} alt={name} width={400} height={284} />
   </div>
@@ -26,7 +30,14 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
       <span>Licensed in: {licensedIn}</span>
       <span>License: {license}</span>
     </p>
-    {bio && <button class="team-card__read-more" type="button">Read Bio</button>}
+    <div class="team-card__actions">
+      {bio && <button class="team-card__read-more" type="button">Read Bio</button>}
+      {bookingUrl ? (
+        <a class="team-card__book-btn" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book with {firstName}</a>
+      ) : (
+        <button class="team-card__book-btn" type="button" data-booking-trigger>Book with {firstName}</button>
+      )}
+    </div>
   </div>
 </article>
 
@@ -56,6 +67,19 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
   </div>
 )}
 
+{!bookingUrl && (
+  <div class="booking-modal" aria-hidden="true" data-booking-modal>
+    <div class="booking-modal__backdrop"></div>
+    <div class="booking-modal__dialog" role="dialog" aria-label={`Book appointment with ${firstName}`}>
+      <button class="booking-modal__close" type="button" aria-label="Close">&times;</button>
+      <h2 class="booking-modal__heading">Book with {firstName}</h2>
+      <div class="booking-modal__body">
+        <BookingCalendar therapistName={name} client:idle />
+      </div>
+    </div>
+  </div>
+)}
+
 <style>
   .team-card {
     background: var(--color-white);
@@ -69,9 +93,6 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
     box-shadow: var(--shadow-md);
   }
 
-  .team-card[data-has-bio] {
-    cursor: pointer;
-  }
 
   .team-card__image :global(img) {
     width: 100%;
@@ -110,9 +131,15 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
     color: var(--color-text);
   }
 
+  .team-card__actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.75rem;
+  }
+
   .team-card__read-more {
     display: inline-block;
-    margin-top: 0.75rem;
     padding: 0;
     background: none;
     border: none;
@@ -126,6 +153,23 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
 
   .team-card__read-more:hover {
     color: var(--color-primary);
+  }
+
+  .team-card__book-btn {
+    display: inline-block;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--color-rose);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .team-card__book-btn:hover {
+    color: var(--color-teal);
   }
 
   /* Modal styles */
@@ -251,11 +295,93 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
       padding: var(--space-md);
     }
   }
+
+  /* Booking modal */
+  .booking-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 300ms ease, visibility 300ms ease;
+  }
+
+  .booking-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .booking-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .booking-modal__dialog {
+    position: relative;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--space-lg);
+    transform: translateY(20px);
+    transition: transform 300ms ease;
+  }
+
+  .booking-modal.is-open .booking-modal__dialog {
+    transform: translateY(0);
+  }
+
+  .booking-modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-text);
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+  }
+
+  .booking-modal__close:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .booking-modal__heading {
+    font-size: var(--font-size-xl);
+    color: var(--color-teal);
+    margin-bottom: var(--space-md);
+  }
+
+  .booking-modal__body {
+    margin-top: var(--space-sm);
+  }
+
+  @media (max-width: 480px) {
+    .booking-modal__dialog {
+      padding: var(--space-md);
+    }
+  }
 </style>
 
 <script>
   function initTeamCards() {
-    document.querySelectorAll('.team-card[data-has-bio]').forEach((card) => {
+    // Bio modals — triggered only by Read Bio button
+    document.querySelectorAll('.team-card__read-more').forEach((btn) => {
+      const card = btn.closest('.team-card') as HTMLElement;
+      if (!card) return;
+
       const modal = card.nextElementSibling as HTMLElement;
       if (!modal?.classList.contains('bio-modal')) return;
 
@@ -274,11 +400,56 @@ const { name, title, license, licensedIn, photo, pronouns, bio } = Astro.props;
         document.body.style.overflow = '';
       }
 
-      card.addEventListener('click', open);
+      btn.addEventListener('click', open);
       backdrop.addEventListener('click', close);
       closeBtn.addEventListener('click', close);
       modal.addEventListener('keydown', (e: Event) => {
         if ((e as KeyboardEvent).key === 'Escape') close();
+      });
+    });
+
+    // Booking modals
+    document.querySelectorAll('[data-booking-trigger]').forEach((btn) => {
+      const card = btn.closest('.team-card') as HTMLElement;
+      if (!card) return;
+
+      // The booking modal is a sibling after the card (and after the bio modal if present)
+      let modal: HTMLElement | null = null;
+      let sibling = card.nextElementSibling;
+      while (sibling) {
+        if (sibling.hasAttribute('data-booking-modal')) {
+          modal = sibling as HTMLElement;
+          break;
+        }
+        sibling = sibling.nextElementSibling;
+      }
+      if (!modal) return;
+
+      const backdrop = modal.querySelector('.booking-modal__backdrop') as HTMLElement;
+      const closeBtn = modal.querySelector('.booking-modal__close') as HTMLElement;
+
+      function openBooking() {
+        modal!.classList.add('is-open');
+        modal!.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
+      }
+
+      function closeBooking() {
+        modal!.classList.remove('is-open');
+        modal!.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        (btn as HTMLElement).focus();
+      }
+
+      btn.addEventListener('click', (e: Event) => {
+        e.stopPropagation();
+        openBooking();
+      });
+      backdrop?.addEventListener('click', closeBooking);
+      closeBtn?.addEventListener('click', closeBooking);
+      modal.addEventListener('keydown', (e: Event) => {
+        if ((e as KeyboardEvent).key === 'Escape') closeBooking();
       });
     });
   }

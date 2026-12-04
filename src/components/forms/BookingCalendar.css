@@ -1,0 +1,417 @@
+/* BookingCalendar — prefixed bc- to avoid collisions */
+
+.bc-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Contact info fields */
+.bc-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.bc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.bc-field--full {
+  grid-column: 1 / -1;
+}
+
+.bc-field label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+}
+
+.bc-field label .bc-req {
+  color: var(--color-rose);
+}
+
+.bc-field input {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+}
+
+.bc-field input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(46, 163, 242, 0.15);
+}
+
+/* Instructions + counter */
+.bc-instructions {
+  font-size: var(--font-size-sm);
+  color: var(--color-heading);
+  font-weight: var(--font-weight-medium);
+}
+
+.bc-counter {
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+  margin-top: 0.25rem;
+}
+
+.bc-counter--complete {
+  color: var(--color-teal);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Month navigation */
+.bc-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.bc-month-nav__label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+}
+
+.bc-month-nav__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-teal);
+  font-size: var(--font-size-md);
+  transition: all var(--transition-fast);
+}
+
+.bc-month-nav__btn:hover {
+  background: var(--color-cream);
+  border-color: var(--color-teal);
+}
+
+.bc-month-nav__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Calendar grid */
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  background: var(--color-cream);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+}
+
+.bc-day-header {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-teal);
+  padding: 0.4rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.bc-day {
+  position: relative;
+  text-align: center;
+  padding: 0.5rem 0.25rem;
+  font-size: var(--font-size-sm);
+  border: none;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--color-text-dark);
+  transition: all var(--transition-fast);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-day:hover:not(.bc-day--disabled):not(.bc-day--outside) {
+  background: var(--color-teal);
+  color: var(--color-white);
+}
+
+.bc-day--disabled {
+  color: #ccc;
+  cursor: not-allowed;
+  background: var(--color-white);
+}
+
+.bc-day--outside {
+  color: #ddd;
+  cursor: default;
+  background: transparent;
+}
+
+.bc-day--today {
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 0 0 1px var(--color-teal);
+}
+
+.bc-day--active {
+  background: var(--color-teal);
+  color: var(--color-white);
+  font-weight: var(--font-weight-bold);
+}
+
+.bc-day--has-slot::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  background: var(--color-rose);
+  border-radius: var(--radius-full);
+}
+
+.bc-day--active.bc-day--has-slot::after {
+  background: var(--color-white);
+}
+
+/* Time slots panel */
+.bc-time-panel {
+  background: var(--color-gray-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm);
+}
+
+.bc-time-panel__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.bc-time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bc-time-btn {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-family);
+  font-size: var(--font-size-xs);
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.bc-time-btn:hover {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: var(--color-white);
+}
+
+.bc-time-btn--selected {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  color: var(--color-white);
+  font-weight: var(--font-weight-medium);
+}
+
+.bc-time-btn--selected:hover {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+  opacity: 0.9;
+}
+
+.bc-time-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bc-time-full {
+  font-size: var(--font-size-xs);
+  color: var(--color-rose);
+  margin-top: 0.4rem;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Selected times list */
+.bc-selections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bc-selections__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-heading);
+}
+
+.bc-selection-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-cream);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.bc-selection-item__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--color-teal);
+  color: var(--color-white);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+.bc-selection-item__text {
+  flex: 1;
+  color: var(--color-text-dark);
+}
+
+.bc-selection-item__remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  padding: 0 0.25rem;
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.bc-selection-item__remove:hover {
+  color: var(--color-rose);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Empty slots placeholder */
+.bc-empty-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bc-empty-slot {
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed #ccc;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: #bbb;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bc-empty-slot__num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px dashed #ccc;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  color: #bbb;
+  flex-shrink: 0;
+}
+
+/* Turnstile container */
+.bc-turnstile {
+  min-height: 65px;
+}
+
+/* Status + submit */
+.bc-status {
+  font-size: var(--font-size-sm);
+  min-height: 1.4em;
+}
+
+.bc-status--success {
+  color: var(--color-teal);
+}
+
+.bc-status--error {
+  color: var(--color-rose);
+}
+
+.bc-submit {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 0.7rem 2rem;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.bc-submit:hover:not(:disabled) {
+  background-color: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+.bc-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .bc-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .bc-grid {
+    padding: 0.35rem;
+  }
+
+  .bc-day {
+    padding: 0.35rem 0.15rem;
+    font-size: var(--font-size-xs);
+    min-height: 30px;
+  }
+
+  .bc-time-btn {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .bc-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}

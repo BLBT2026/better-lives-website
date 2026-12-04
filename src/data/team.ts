@@ -22,6 +22,7 @@ export interface TeamMember {
   photo: ImageMetadata;
   pronouns?: string;
   bio: string;
+  bookingUrl?: string;
 }
 
 export const teamMembers: TeamMember[] = [
@@ -32,6 +33,7 @@ export const teamMembers: TeamMember[] = [
     license: 'PsyD, LPC, NBCC, ACS',
     licensedIn: 'CO, AZ, OR, MS, GA, IA',
     photo: drRice,
+    bookingUrl: 'https://calendly.com/betterlives-buildingtribes/30min?back=1&month=2026-12',
     bio: 'The driving force behind Better Lives Building Tribes is Dr Meaghan Rice. Dr. Rice has been helping people change their lives for over ten years. Her method is both insightful and compassionate. Her journey began with a deep insight that our challenges and victories may reveal important truths about who we are. Dr. Rice found that signals from our social networks can sometimes hold the key to personal development. She used this knowledge to create a new therapy that emphasizes group behaviors and feedback over individual symptoms. Her clients can address the root causes of their issues, achieving significant life improvements from her holistic approach. Dr. Rice\'s dedication to this method is a result of her personal experiences overcoming obstacles in life and picking up on cues from those around her.',
   },
   {
