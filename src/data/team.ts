@@ -1,7 +1,6 @@
 import drRice from '../assets/images/team/Dr_Meaghan_Rice_Colorado_Therapist-1.jpg';
 import brynn from '../assets/images/team/Brynn_Robles-1.jpg';
 import catt from '../assets/images/team/Catt_Smiley-1.jpg';
-import hiroko from '../assets/images/team/Kiroko_Hirata-1.jpeg';
 import hope from '../assets/images/team/Hope_Sauer-1.jpg';
 import jennifer from '../assets/images/team/Jennifer_Valenzuela-Sliger-1.jpg';
 import kaite from '../assets/images/team/Kaite_Lempp-1.jpg';
@@ -33,7 +32,7 @@ export const teamMembers: TeamMember[] = [
     license: 'PsyD, LPC, NBCC, ACS',
     licensedIn: 'CO, AZ, OR, MS, GA, IA',
     photo: drRice,
-    bookingUrl: 'https://calendly.com/betterlives-buildingtribes/30min?back=1&month=2026-12',
+    bookingUrl: 'https://calendly.com/betterlives-buildingtribes/evaluation',
     bio: 'The driving force behind Better Lives Building Tribes is Dr Meaghan Rice. Dr. Rice has been helping people change their lives for over ten years. Her method is both insightful and compassionate. Her journey began with a deep insight that our challenges and victories may reveal important truths about who we are. Dr. Rice found that signals from our social networks can sometimes hold the key to personal development. She used this knowledge to create a new therapy that emphasizes group behaviors and feedback over individual symptoms. Her clients can address the root causes of their issues, achieving significant life improvements from her holistic approach. Dr. Rice\'s dedication to this method is a result of her personal experiences overcoming obstacles in life and picking up on cues from those around her.',
   },
   {
@@ -52,14 +51,6 @@ export const teamMembers: TeamMember[] = [
     photo: catt,
     pronouns: 'She/Her/Hers',
     bio: 'Catt is a Licensed Professional Counselor (LPC) in the state of Colorado. Catt graduated from Salve Regina University with a Master\'s Degree in Clinical Rehabilitation and Mental Health Counseling and attended University of Rhode Island where she completed her undergraduate studies, double majoring in Psychology and Human Development & Family Studies. Catt has 4 years of experience working with a wide range of individuals who struggle with anxiety, depression, trauma, feeling stuck, and general life transitions. Catt is a queer-identifying therapist, also having a special interest and experience in working with the LGBTQIA+ population. Catt loves walking alongside clients, working to unearth innate coping strategies and collaboratively develop new ways of seeing themselves, the world, and their place within it. Catt uses client-centered therapy and holistic methods in her practice and believes it is necessary to integrate mental, physical, spiritual, and emotional forms of well-being to help clients develop a deeper understanding of themselves on all of these levels. Catt strives to create an environment of safety, acceptance, validation, humor, and empathic understanding.',
-  },
-  {
-    name: 'Hiroko Hirata',
-    title: 'CO Therapist',
-    license: 'LPC',
-    licensedIn: 'CO',
-    photo: hiroko,
-    bio: 'Hiroko is a Licensed Professional Counselor (LPC) in the State of Colorado. She has two master\'s degrees to include Clinical Mental Health Counseling From Regis University and a Master of Divinity from Naropa University. Hiroko has been in the mental health field for about 7 years. Originally providing spiritual care to clients going through grief and loss, trauma, anxiety, depression, burnout, health complications, crisis, and addiction, she eventually added mindfulness, body-centered, somatic techniques, and holistic well-being to her evidence-based approach. Hiroko was born and raised in Japan and identifies as an Asian immigrant, so she has personal experience in using a diverse lens while helping people transform from a state of reactivity to a state of creativity, growth, and even playfulness.',
   },
   {
     name: 'Hope Sauer',
